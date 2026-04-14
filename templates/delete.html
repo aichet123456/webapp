@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Sản phẩm</title>
+</head>
+<body>
+    <h1>Delete sản phẩm</h1>
+    <p>Bạn muốn xóa sản phẩm <b>{{ product.name }}</b></p>
+    <img src="{{ url_for('static', filename=filepath) }}" alt="Logo" width="100" height="100"><br>
+    <form method="POST" onsubmit="return confirmDelete();">
+        <input type="submit" value="Delete sp" >
+    </form>
+    <script>
+        function confirmDelete() {
+            return confirm("Bạn có chắc chắn muốn xóa?");
+        }
+    </script>
+    <a href="{{ url_for('sp') }}">Cancel</a>
+</body>
+</html>

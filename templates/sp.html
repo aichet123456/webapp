@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sản Phẩm</title>
+</head>
+<body>
+	<h1>Đây là trang sản phẩm</h1>
+	<a href="{{ url_for('add_index') }}">Thêm sản phẩm</a>
+	<table border="1">	
+		<tr>
+			<th>Tên Sản phẩm</th>
+			<th>Giá</th>
+		</tr>
+		{% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.price }}</td>
+                <td><img src="{{ product.image }}" alt="Logo" width="100" height="100"></td>
+	            <td><a href="{{ url_for('edit_sp', id=product.id) }}">Edit</a></td>
+	            <td><a href="{{ url_for('delete_sp', id=product.id) }}">Delete</a></td>
+            </tr>
+   
+        {% endfor %}
+	</table>
+
+
+
+
+	<a href="{{ url_for('hello_world') }}">Quay lại</a>
+</body>
+</html>
